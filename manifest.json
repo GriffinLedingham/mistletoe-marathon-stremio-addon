@@ -1,0 +1,71 @@
+{
+ "id": "community.mistletoe-marathon.griffin",
+ "version": "2.0.0",
+ "name": "Mistletoe Marathon",
+ "description": "338 made-for-TV Christmas romance movies (2010–2026), browsable by year or by rating. Catalog only, no streams. Small-town bakeries, big-city executives, and at least one prince, guaranteed.",
+ "logo": "https://griffinledingham.github.io/mistletoe-marathon-stremio-addon/assets/logo.png",
+ "background": "https://griffinledingham.github.io/mistletoe-marathon-stremio-addon/assets/background.jpg",
+ "resources": [
+  "catalog"
+ ],
+ "types": [
+  "movie"
+ ],
+ "idPrefixes": [
+  "tt"
+ ],
+ "catalogs": [
+  {
+   "type": "movie",
+   "id": "mistletoe-new",
+   "name": "Mistletoe Marathon",
+   "extra": [
+    {
+     "name": "skip"
+    },
+    {
+     "name": "genre",
+     "options": [
+      "2026",
+      "2025",
+      "2024",
+      "2023",
+      "2022",
+      "2021",
+      "2020",
+      "2019",
+      "2018",
+      "2017",
+      "2016",
+      "2015",
+      "2014",
+      "2013",
+      "2012",
+      "2011",
+      "2010"
+     ]
+    }
+   ],
+   "extraSupported": [
+    "skip",
+    "genre"
+   ]
+  },
+  {
+   "type": "movie",
+   "id": "mistletoe-top",
+   "name": "Mistletoe Marathon · Top Rated",
+   "extra": [
+    {
+     "name": "skip"
+    }
+   ],
+   "extraSupported": [
+    "skip"
+   ]
+  }
+ ],
+ "behaviorHints": {
+  "configurable": false
+ }
+}

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mistletoe Marathon · Stremio Addon</title>
+<meta name="description" content="A Stremio catalog addon with 338 made-for-TV Christmas romance movies. Fake snow, real estate villains, and a kiss at minute 84.">
+<meta property="og:title" content="Mistletoe Marathon · Stremio Addon">
+<meta property="og:description" content="338 made-for-TV Christmas movies in Stremio. They are all the same movie. That is the point.">
+<meta property="og:image" content="https://griffinledingham.github.io/mistletoe-marathon-stremio-addon/assets/background.jpg">
+<link rel="icon" href="assets/logo.png">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font: 17px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: #fbf6f0;
+    background: #1c1416 url(assets/background.jpg) center top / cover fixed;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 64px 24px 96px; }
+  header { display: flex; align-items: center; gap: 20px; }
+  header img { width: 88px; height: 88px; }
+  h1 { margin: 0; font-size: 2.2rem; line-height: 1.1; }
+  .tagline { margin: 4px 0 0; color: #e8cfc4; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 32px 0 8px; }
+  .button {
+    display: inline-block; padding: 12px 22px; border-radius: 999px;
+    font-weight: 600; text-decoration: none; color: #fff; background: #c8102e;
+  }
+  .button.secondary { background: rgba(255, 255, 255, 0.12); }
+  .manifest { font-size: 0.85rem; color: #cdb8b0; word-break: break-all; }
+  code { background: rgba(0, 0, 0, 0.35); padding: 2px 6px; border-radius: 4px; }
+  h2 { margin-top: 48px; font-size: 1.3rem; }
+  ul { padding-left: 1.2em; }
+  .posters {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    gap: 10px; margin-top: 16px;
+  }
+  .posters img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 6px; background: #2a1d20; }
+  footer { margin-top: 56px; font-size: 0.85rem; color: #cdb8b0; }
+  a { color: #ffd27a; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="assets/logo.png" alt="">
+    <div>
+      <h1>Mistletoe Marathon</h1>
+      <p class="tagline">338 movies. One plot. Zero regrets (some regrets).</p>
+    </div>
+  </header>
+
+  <div class="actions">
+    <a class="button" href="stremio://griffinledingham.github.io/mistletoe-marathon-stremio-addon/manifest.json">Install in Stremio</a>
+    <a class="button secondary" href="https://web.stremio.com/#/addons?addon=https%3A%2F%2Fgriffinledingham.github.io%2Fmistletoe-marathon-stremio-addon%2Fmanifest.json">Install in Stremio Web</a>
+  </div>
+  <p class="manifest">Or paste this into Stremio's addon search: <code>https://griffinledingham.github.io/mistletoe-marathon-stremio-addon/manifest.json</code></p>
+
+  <h2>What you get</h2>
+  <ul>
+    <li>338 made-for-TV Christmas romance movies from 2010 to 2026, browsable by year.</li>
+    <li>A "Top Rated" row, sorted by IMDb rating. The bar is on the floor. A few still trip over it.</li>
+    <li>Posters and info only. This addon does not provide streams.</li>
+  </ul>
+
+  <h2>Who it's for</h2>
+  <p>Anyone who says "I'll just put one on in the background" and is still watching three movies later. Maybe that's someone you love. Maybe it's you. Install it on the family TV and nobody has to admit anything.</p>
+
+  <h2>Tonight's top picks</h2>
+  <div class="posters" id="posters"></div>
+
+  <footer>
+    Not affiliated with any TV network, studio, or small-town bakery.
+    <a href="https://github.com/GriffinLedingham/mistletoe-marathon-stremio-addon">Source on GitHub</a>.
+  </footer>
+</main>
+<script>
+  fetch('catalog/movie/mistletoe-top.json')
+    .then((res) => res.json())
+    .then(({ metas }) => {
+      const grid = document.getElementById('posters');
+      for (const meta of metas.slice(0, 18)) {
+        const link = document.createElement('a');
+        link.href = `https://www.imdb.com/title/${meta.id}/`;
+        link.title = `${meta.name} (${meta.releaseInfo})`;
+        const img = document.createElement('img');
+        img.src = meta.poster;
+        img.alt = meta.name;
+        img.loading = 'lazy';
+        link.append(img);
+        grid.append(link);
+      }
+    });
+</script>
+</body>
+</html>
