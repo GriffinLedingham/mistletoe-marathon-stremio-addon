@@ -67,5 +67,9 @@
  ],
  "behaviorHints": {
   "configurable": false
+ },
+ "stremioAddonsConfig": {
+  "issuer": "https://stremio-addons.net",
+  "signature": "eyJhbGciOiJkaXIiLCJlbmMiOiJBMTI4Q0JDLUhTMjU2In0..N-_Nyq0qZtJax5WRpChYig.TkBrDLXVlvG9OyPjmL3NsGb0RQPbVlbQNWt5MA4QlhVceYduHcK97sRLvVhGPIfpUYbqaso945ZZdpUr3y3lGkQ-5FtWgaGZ8LlSk7Xk4qD39gEFAU5UgsmhzWSO92eB.9EzgiJhlee63dxYZTF1Lbw"
  }
 }
